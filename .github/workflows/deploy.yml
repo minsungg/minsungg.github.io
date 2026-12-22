@@ -6,6 +6,7 @@ on:
     paths:
       - "index.html"
       - "books.html"
+      - "favicon.svg"
       - "assets/css/**"
       - "assets/img/**"
       - "robots.txt"
@@ -31,6 +32,7 @@ jobs:
           mkdir -p _site/assets/css _site/assets/img
           cp index.html _site/index.html
           cp books.html _site/books.html
+          cp favicon.svg _site/favicon.svg
           cp assets/css/site.css _site/assets/css/site.css
           cp -R assets/img/. _site/assets/img/
           cp robots.txt _site/robots.txt
