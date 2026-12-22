@@ -5,7 +5,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "books.html"
       - "assets/css/**"
+      - "assets/img/**"
       - "robots.txt"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
@@ -26,9 +28,11 @@ jobs:
 
       - name: Prepare static site
         run: |
-          mkdir -p _site/assets/css
+          mkdir -p _site/assets/css _site/assets/img
           cp index.html _site/index.html
+          cp books.html _site/books.html
           cp assets/css/site.css _site/assets/css/site.css
+          cp -R assets/img/. _site/assets/img/
           cp robots.txt _site/robots.txt
 
       - name: Deploy to GitHub Pages
