@@ -12,3 +12,10 @@
 .solvedac-card-bottom{padding-top:12px;border-top:1px solid var(--line)}
 .solvedac-note{font:10px var(--mono);color:var(--muted);margin:10px 0 0}
 @media(max-width:680px){.solvedac-card{padding:18px}.solvedac-stats{gap:7px}.solvedac-stats strong{font-size:23px}.solvedac-stats span{font-size:8px}}
+
+/* Experience */
+.experience-list article{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+.experience-list article:last-child{padding-bottom:0;margin-bottom:0;border:0}
+.experience-date{font:12px/1.5 var(--mono)!important;letter-spacing:0!important;color:var(--muted)!important;margin:0 0 5px!important;text-transform:none}
+.experience-list h3{font-size:19px;margin:0 0 3px}
+.experience-list article>p:last-child{font-size:14px;color:#666861}
