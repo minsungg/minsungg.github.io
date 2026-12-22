@@ -9,8 +9,13 @@ on:
       - "favicon.svg"
       - "assets/css/**"
       - "assets/img/**"
+      - "assets/js/**"
+      - "assets/data/**"
+      - "scripts/**"
       - "robots.txt"
       - ".github/workflows/deploy.yml"
+  schedule:
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,14 +32,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Refresh solved.ac profile
+        if: ${{ secrets.SOLVEDAC_CLIENT_SECRET != '' }}
+        env:
+          SOLVEDAC_CLIENT_ID: "0184b2bc1116cd9c5039ef6e"
+          SOLVEDAC_CLIENT_SECRET: ${{ secrets.SOLVEDAC_CLIENT_SECRET }}
+          SOLVEDAC_HANDLE: "dbalstjd30"
+        run: python3 scripts/update_solvedac.py
+
       - name: Prepare static site
         run: |
-          mkdir -p _site/assets/css _site/assets/img
+          mkdir -p _site/assets/css _site/assets/img _site/assets/js _site/assets/data
           cp index.html _site/index.html
           cp books.html _site/books.html
           cp favicon.svg _site/favicon.svg
           cp assets/css/site.css _site/assets/css/site.css
           cp -R assets/img/. _site/assets/img/
+          cp assets/js/solvedac.js _site/assets/js/solvedac.js
+          cp assets/data/solvedac.json _site/assets/data/solvedac.json
           cp robots.txt _site/robots.txt
 
       - name: Deploy to GitHub Pages
