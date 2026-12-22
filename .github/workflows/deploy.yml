@@ -28,15 +28,16 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      SOLVEDAC_CLIENT_SECRET: ${{ secrets.SOLVEDAC_CLIENT_SECRET }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Refresh solved.ac profile
-        if: ${{ secrets.SOLVEDAC_CLIENT_SECRET != '' }}
+        if: ${{ env.SOLVEDAC_CLIENT_SECRET != '' }}
         env:
           SOLVEDAC_CLIENT_ID: "0184b2bc1116cd9c5039ef6e"
-          SOLVEDAC_CLIENT_SECRET: ${{ secrets.SOLVEDAC_CLIENT_SECRET }}
           SOLVEDAC_HANDLE: "dbalstjd30"
         run: python3 scripts/update_solvedac.py
 
